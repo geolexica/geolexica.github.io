@@ -1,0 +1,18 @@
+{
+  "name": "geolexica.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deployment configuration for www.geolexica.org — the Geolexica terminology hub",
+  "scripts": {
+    "build": "concept-browser build",
+    "test": "node tests/acceptance/run.mjs",
+    "postinstall": "patch-package"
+  },
+  "devDependencies": {
+    "@glossarist/concept-browser": "0.8.11",
+    "patch-package": "8.0.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
