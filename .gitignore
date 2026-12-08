@@ -1,2 +1,29 @@
 .DS_Store
 *.log
+
+node_modules/
+dist/
+.astro/
+
+# concept-browser generated state (rebuilt by `npm run build`)
+.cb-content/
+.datasets/
+.gcb-cache/
+.gcr/
+
+# concept-browser generated public assets. Consumer-owned files (logos,
+# images) belong under public/ too — keep those tracked by listing only the
+# generated paths here.
+public/data/
+public/embed/
+public/pages/
+public/datasets.json
+public/site-config.json
+public/routing.json
+public/favicon-links.html
+public/site.webmanifest
+public/browserconfig.xml
+public/favicon.ico
+public/favicon.svg
+public/favicon-*.png
+public/apple-touch-icon*.png

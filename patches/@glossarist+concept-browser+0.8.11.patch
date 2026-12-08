@@ -1,0 +1,66 @@
+diff --git a/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.js b/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.js
+index b159784..9831219 100644
+--- a/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.js
++++ b/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.js
+@@ -42,7 +42,7 @@ for (const reg of registry) {
+     status: manifest.status || summary.status || "valid",
+     ref: manifest.ref || reg.ref || void 0,
+     refAliases: manifest.refAliases || reg.refAliases || void 0,
+-    owner: summary.owner || manifest.owner || "",
++    owner: (() => { const v = summary.owner || manifest.owner || ""; return typeof v === 'string' ? v : (v?.entity?.name || v?.name || ""); })(),
+     languages: manifest.languages || summary.languages || ["eng"],
+     conceptCount: manifest.conceptCount || summary.conceptCount || 0,
+     color: summary.color || manifest.color || void 0,
+diff --git a/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.ts b/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.ts
+index 5cf0b9c..2ce6919 100644
+--- a/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.ts
++++ b/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.ts
+@@ -55,7 +55,7 @@ for (const reg of registry) {
+     status: manifest.status || summary.status || 'valid',
+     ref: manifest.ref || reg.ref || undefined,
+     refAliases: manifest.refAliases || reg.refAliases || undefined,
+-    owner: summary.owner || manifest.owner || '',
++    owner: (() => { const v = summary.owner || manifest.owner || ''; return typeof v === 'string' ? v : (v?.entity?.name || v?.name || ''); })(),
+     languages: manifest.languages || summary.languages || ['eng'],
+     conceptCount: manifest.conceptCount || summary.conceptCount || 0,
+     color: summary.color || manifest.color || undefined,
+diff --git a/node_modules/@glossarist/concept-browser/src/pages/[...path].astro b/node_modules/@glossarist/concept-browser/src/pages/[...path].astro
+index 1677e13..ecb2b04 100644
+--- a/node_modules/@glossarist/concept-browser/src/pages/[...path].astro
++++ b/node_modules/@glossarist/concept-browser/src/pages/[...path].astro
+@@ -1,6 +1,7 @@
+ ---
+ import AppLayout from '../layouts/Default.astro';
+ import { getCollection } from 'astro:content';
++import { getSiteConfig } from '../lib/site-config';
+ 
+ export const prerender = true;
+ 
+@@ -36,7 +37,8 @@ export async function getStaticPaths() {
+ }
+ 
+ const datasets = await getCollection('datasets');
+-const title = datasets.length > 0 ? datasets[0].data.title : 'Concept Browser';
++const siteConfig = await getSiteConfig();
++const title = siteConfig?.title || (datasets.length > 0 ? datasets[0].data.title : 'Concept Browser');
+ ---
+ 
+ <AppLayout title={title} />
+diff --git a/node_modules/@glossarist/concept-browser/src/pages/index.astro b/node_modules/@glossarist/concept-browser/src/pages/index.astro
+index 6d24c54..cb4fb0d 100644
+--- a/node_modules/@glossarist/concept-browser/src/pages/index.astro
++++ b/node_modules/@glossarist/concept-browser/src/pages/index.astro
+@@ -1,10 +1,12 @@
+ ---
+ import AppLayout from '../layouts/Default.astro';
+ import { getCollection } from 'astro:content';
++import { getSiteConfig } from '../lib/site-config';
+ 
+ const datasets = await getCollection('datasets');
+ const totalConcepts = datasets.reduce((sum, d) => sum + (d.data.conceptCount || 0), 0);
+-const title = datasets.length > 0 ? datasets[0].data.title : 'Concept Browser';
++const siteConfig = await getSiteConfig();
++const title = siteConfig?.title || (datasets.length > 0 ? datasets[0].data.title : 'Concept Browser');
+ ---
+ 
+ <AppLayout title={title} description={`${totalConcepts} concepts across ${datasets.length} datasets`} />

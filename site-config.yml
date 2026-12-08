@@ -23,7 +23,7 @@ datasets:
     uri: "urn:iso:std:iso:14812:*"
     uriAliases:
       - "https://glossarist.org/isotc204/*"
-    gcrPackage: https://github.com/geolexica/isotc204-glossary/releases/latest/download/isotc204.gcr
+    gcrPackage: https://github.com/geolexica/isotc204-glossary/releases/latest/download/isotc204-2025.gcr
     sourceRepo: https://github.com/geolexica/isotc204-glossary
     title: "ISO/TC 204 ITS Vocabulary"
     description: "Intelligent transport systems vocabulary from ISO 14812"

@@ -1,45 +1,67 @@
 # www.geolexica.org
 
-Deployment configuration for [www.geolexica.org](https://www.geolexica.org), the multi-dataset hub for Geolexica terminology registers.
+Deployment configuration for [www.geolexica.org](https://www.geolexica.org), the
+multi-dataset hub for Geolexica terminology registers.
 
-Built with [`@glossarist/concept-browser`](https://github.com/glossarist/concept-browser) — a Vue 3 SPA that browses ISO terminology datasets.
+The site runs on the network standard stack — **Astro 7 (static output) · Vite 8 ·
+Vue islands · Tailwind 4** — supplied by
+[`@glossarist/concept-browser`](https://github.com/glossarist/concept-browser).
+This repo owns the deployment configuration; the package owns the application and
+the Vue view components.
 
 ## Datasets
 
-The hub hosts four datasets, configured in `datasets.yml`:
+`site-config.yml` is the source of truth for what the hub serves:
 
 | ID | Title | Owner |
 |---|---|---|
-| `iev` | IEC Electropedia (IEV) | IEC TC 1 |
 | `isotc211` | ISO/TC 211 Multi-Lingual Glossary | ISO/TC 211 |
 | `isotc204` | ISO/TC 204 ITS Vocabulary | ISO/TC 204 |
 | `osgeo` | OSGeo Lexicon | OSGeo |
 
-## Repository Structure
+The IEV dataset is temporarily removed (see PR #13). `datasets.yml` is a legacy
+diagnostic registry used by `concept-browser doctor`; the build reads
+`site-config.yml` only.
 
+## Build and test
+
+```bash
+npm ci          # installs concept-browser + applies patches/
+npm run build   # fetch datasets → generate → Astro build → dist/
+npm test        # build + acceptance suite (routes, themes, Astro output)
+SKIP_BUILD=1 npm test   # re-use an existing dist/
 ```
-datasets.yml        Dataset registry (GCR sources, colors, tags)
-site-config.yml     Site branding, routing, and feature flags
-index.html          Legacy static landing page (fallback)
-.github/workflows/  CI/CD: builds and deploys to GitHub Pages
-```
+
+Requires Node 24 (`engines` in `package.json`).
 
 ## Deployment
 
-Pushing to `main` triggers the [build_deploy workflow](.github/workflows/build_deploy.yml) which:
+Pushing to `main` triggers the
+[build_deploy workflow](.github/workflows/build_deploy.yml), which:
 
-1. Checks out this repo and `glossarist/concept-browser`
-2. Copies `datasets.yml` into the browser project
-3. Fetches GCR packages, generates data, builds edges
-4. Builds the SPA and deploys to GitHub Pages
+1. Runs `npm ci` and `npm run build`.
+2. Runs the acceptance suite against the built `dist/`.
+3. Uploads `dist/` as the GitHub Pages artifact and deploys it.
 
-### Adding a Dataset
+Pull requests run the same build and acceptance suite but do not deploy.
 
-Add an entry to `datasets.yml` — no code changes required.
+## Repository structure
 
-## Site Configuration
+```
+site-config.yml          Site identity, datasets, branding (build source of truth)
+datasets.yml             Legacy diagnostic registry (not read by the build)
+package.json             Standard-stack build entry point and pinned toolchain
+patches/                 Temporary upstream patches (see MIGRATION-NOTES.md)
+tests/acceptance/        Zero-dependency acceptance suite
+.github/workflows/       CI/CD: build, test, deploy to GitHub Pages
+index.html               Legacy static landing page (not part of the build)
+```
 
-`site-config.yml` controls branding, fonts, features, and per-dataset overrides. See the [`concept-browser` docs](https://github.com/glossarist/concept-browser) for the full schema.
+## Adding a dataset
+
+Add an entry under `datasets:` in `site-config.yml`. Use `gcrPackage` for a
+published `.gcr`, `sourceRepo` for a Git repository, or `localPath` for a local
+directory. No application code changes are required.
 
 ## License
 
