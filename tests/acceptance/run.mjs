@@ -14,6 +14,7 @@ import http from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync, spawnSync } from 'node:child_process'
+import { validateOutput } from 'newsmlg2'
 
 const ROOT_DIR = process.cwd()
 const DIST_DIR = path.join(ROOT_DIR, 'dist')
@@ -430,11 +431,104 @@ function runGitTrackedBuildCheck() {
   }
 }
 
+function runNewsmlChecks() {
+  const newsDir = path.join(ROOT_DIR, 'news')
+  const outDir = path.join(DIST_DIR, 'news-data')
+  const datedPostRe = /^(\d{4}-\d{2}-\d{2})-(.+)\.(md|adoc)$/
+
+  const posts = fs.existsSync(newsDir)
+    ? fs.readdirSync(newsDir)
+        .filter((name) => datedPostRe.test(name))
+        .sort()
+        .map((name) => {
+          const [, date, slug] = name.match(datedPostRe)
+          return { name, id: `${date}-${slug}` }
+        })
+    : []
+
+  if (posts.length >= 1) {
+    recordPass('newsml: dated posts present', `${posts.length} post(s) in news/`)
+  } else {
+    recordFail('newsml: dated posts present', 'expected at least one dated post in news/')
+    return
+  }
+
+  const validationErrors = validateOutput(outDir)
+  if (validationErrors.length === 0) {
+    recordPass('newsml: validateOutput', '0 errors')
+  } else {
+    recordFail('newsml: validateOutput', validationErrors.join('; '))
+  }
+
+  const articlesDir = path.join(outDir, 'articles')
+  const emittedPackages = fs.existsSync(articlesDir) ? fs.readdirSync(articlesDir).sort() : []
+  const expectedIds = posts.map((p) => p.id)
+  const packagesOk =
+    JSON.stringify(emittedPackages) === JSON.stringify(expectedIds) &&
+    posts.every(
+      (p) =>
+        fs.existsSync(path.join(articlesDir, p.id, 'newsml.xml')) &&
+        fs.existsSync(path.join(articlesDir, p.id, 'body.md'))
+    )
+
+  const feedPath = path.join(outDir, 'newsml.xml')
+  const feedXml = fs.existsSync(feedPath) ? fs.readFileSync(feedPath, 'utf8') : ''
+  const newsItems = feedXml.match(/<newsItem\b/g) ?? []
+
+  if (packagesOk && newsItems.length === posts.length) {
+    recordPass('newsml: packages and items', `${posts.length} article package(s) and <newsItem>(s)`)
+  } else {
+    recordFail(
+      'newsml: packages and items',
+      `packages=${emittedPackages.join(',')}, items=${newsItems.length}, expected=${posts.length}`
+    )
+  }
+
+  const canonicals = [...feedXml.matchAll(/<link\s+rel="irel:canonical"\s+href="([^"]+)"/g)].map(
+    (m) => m[1]
+  )
+  const expectedCanonicals = posts.map((p) => `${SITE_ORIGIN}/news/${p.id}`)
+  const missingPages = posts
+    .map((p) => path.join('dist', 'news', p.id, 'index.html'))
+    .filter((rel) => !fs.existsSync(path.join(ROOT_DIR, rel)))
+
+  if (
+    JSON.stringify(canonicals.slice().sort()) === JSON.stringify(expectedCanonicals.slice().sort()) &&
+    missingPages.length === 0
+  ) {
+    recordPass('newsml: canonicals and built pages', `${canonicals.length} canonical(s) match dist/news/*/index.html`)
+  } else {
+    recordFail(
+      'newsml: canonicals and built pages',
+      `canonicals=${canonicals.join(',')}; missingPages=${missingPages.join(',')}`
+    )
+  }
+
+  const beforeFiles = walkFiles(outDir).sort()
+  const beforeBytes = new Map(beforeFiles.map((f) => [f, fs.readFileSync(f)]))
+  execFileSync('node', ['scripts/emit-newsml.mjs'], { cwd: ROOT_DIR, stdio: 'pipe' })
+  const afterFiles = walkFiles(outDir).sort()
+  const nonDeterministic =
+    JSON.stringify(afterFiles) !== JSON.stringify(beforeFiles)
+      ? ['file list changed']
+      : afterFiles.filter((f) => Buffer.compare(beforeBytes.get(f), fs.readFileSync(f)) !== 0)
+
+  if (nonDeterministic.length === 0) {
+    recordPass('newsml: deterministic re-emit', `${afterFiles.length} file(s) byte-identical`)
+  } else {
+    recordFail(
+      'newsml: deterministic re-emit',
+      `changed: ${nonDeterministic.map((f) => path.relative(ROOT_DIR, f)).join(', ')}`
+    )
+  }
+}
+
 async function main() {
   console.log('Running Geolexica acceptance tests...\n')
 
   const buildOk = runBuildCheck()
   runStaticOutputChecks()
+  runNewsmlChecks()
 
   if (buildOk && fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
     const { server, baseUrl } = await startStaticServer()

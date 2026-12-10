@@ -16,8 +16,10 @@ dist/
 # generated paths here.
 public/data/
 public/embed/
+public/news/
 public/pages/
 public/datasets.json
+public/news.json
 public/site-config.json
 public/routing.json
 public/favicon-links.html
