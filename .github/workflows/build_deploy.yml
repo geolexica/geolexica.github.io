@@ -39,6 +39,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Verify NewsML-G2 feed
+        run: test -f dist/news-data/newsml.xml
+
       - name: Acceptance tests
         run: npm test
         env:

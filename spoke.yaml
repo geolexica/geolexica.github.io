@@ -1,0 +1,6 @@
+id: geolexica
+name: Geolexica
+base: https://www.geolexica.org
+contentDir: news
+outDir: dist/news-data
+postsPath: news

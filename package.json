@@ -4,12 +4,15 @@
   "private": true,
   "description": "Deployment configuration for www.geolexica.org — the Geolexica terminology hub",
   "scripts": {
-    "build": "concept-browser build",
+    "build": "concept-browser build && node scripts/emit-newsml.mjs",
     "test": "node tests/acceptance/run.mjs",
     "postinstall": "patch-package"
   },
   "devDependencies": {
-    "@glossarist/concept-browser": "0.8.11",
+    "@glossarist/concept-browser": "^0.8.13",
+    "js-yaml": "^4.3.3",
+    "marked": "^18.4.1",
+    "newsmlg2": "^0.3.0",
     "patch-package": "8.0.1"
   },
   "engines": {
