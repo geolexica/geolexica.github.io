@@ -1,0 +1,834 @@
+diff --git a/node_modules/@glossarist/concept-browser/.astro/collections/concepts.schema.json b/node_modules/@glossarist/concept-browser/.astro/collections/concepts.schema.json
+new file mode 100644
+index 0000000..6ed78cd
+--- /dev/null
++++ b/node_modules/@glossarist/concept-browser/.astro/collections/concepts.schema.json
+@@ -0,0 +1,174 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "type": "object",
++  "properties": {
++    "registerId": {
++      "type": "string"
++    },
++    "conceptId": {
++      "type": "string"
++    },
++    "uri": {
++      "type": "string"
++    },
++    "status": {
++      "default": "valid",
++      "type": "string"
++    },
++    "designations": {
++      "default": {},
++      "type": "object",
++      "propertyNames": {
++        "type": "string"
++      },
++      "additionalProperties": {
++        "type": "string"
++      }
++    },
++    "eng": {
++      "type": "string"
++    },
++    "definition": {
++      "type": "object",
++      "propertyNames": {
++        "type": "string"
++      },
++      "additionalProperties": {
++        "type": "string"
++      }
++    },
++    "groups": {
++      "default": [],
++      "type": "array",
++      "items": {
++        "type": "string"
++      }
++    },
++    "tags": {
++      "default": [],
++      "type": "array",
++      "items": {
++        "type": "string"
++      }
++    },
++    "languages": {
++      "type": "array",
++      "items": {
++        "type": "string"
++      }
++    },
++    "localizations": {
++      "type": "object",
++      "propertyNames": {
++        "type": "string"
++      },
++      "additionalProperties": {
++        "type": "object",
++        "properties": {
++          "languageCode": {
++            "type": "string"
++          },
++          "terms": {
++            "default": [],
++            "type": "array",
++            "items": {
++              "anyOf": [
++                {
++                  "type": "string"
++                },
++                {
++                  "type": "object",
++                  "properties": {
++                    "designation": {
++                      "type": "string"
++                    },
++                    "normativeStatus": {
++                      "type": "string"
++                    }
++                  },
++                  "required": [
++                    "designation"
++                  ]
++                }
++              ]
++            }
++          },
++          "definitions": {
++            "default": [],
++            "type": "array",
++            "items": {
++              "anyOf": [
++                {
++                  "type": "string"
++                },
++                {
++                  "type": "object",
++                  "properties": {
++                    "content": {
++                      "type": "string"
++                    }
++                  },
++                  "required": [
++                    "content"
++                  ]
++                }
++              ]
++            }
++          },
++          "notes": {
++            "default": [],
++            "type": "array",
++            "items": {
++              "anyOf": [
++                {
++                  "type": "string"
++                },
++                {
++                  "type": "object",
++                  "properties": {
++                    "content": {
++                      "type": "string"
++                    }
++                  },
++                  "required": [
++                    "content"
++                  ]
++                }
++              ]
++            }
++          },
++          "examples": {
++            "default": [],
++            "type": "array",
++            "items": {
++              "anyOf": [
++                {
++                  "type": "string"
++                },
++                {
++                  "type": "object",
++                  "properties": {
++                    "content": {
++                      "type": "string"
++                    }
++                  },
++                  "required": [
++                    "content"
++                  ]
++                }
++              ]
++            }
++          }
++        }
++      }
++    },
++    "$schema": {
++      "type": "string"
++    }
++  },
++  "required": [
++    "registerId",
++    "conceptId",
++    "uri"
++  ]
++}
+\ No newline at end of file
+diff --git a/node_modules/@glossarist/concept-browser/.astro/collections/datasets.schema.json b/node_modules/@glossarist/concept-browser/.astro/collections/datasets.schema.json
+new file mode 100644
+index 0000000..34def91
+--- /dev/null
++++ b/node_modules/@glossarist/concept-browser/.astro/collections/datasets.schema.json
+@@ -0,0 +1,100 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "type": "object",
++  "properties": {
++    "id": {
++      "type": "string"
++    },
++    "title": {
++      "type": "string"
++    },
++    "description": {
++      "type": "string"
++    },
++    "uri": {
++      "type": "string"
++    },
++    "uriBase": {
++      "default": "",
++      "type": "string"
++    },
++    "year": {
++      "type": "number"
++    },
++    "status": {
++      "type": "string"
++    },
++    "ref": {
++      "type": "string"
++    },
++    "refAliases": {
++      "type": "array",
++      "items": {
++        "type": "string"
++      }
++    },
++    "owner": {
++      "type": "string"
++    },
++    "languages": {
++      "default": [
++        "eng"
++      ],
++      "type": "array",
++      "items": {
++        "type": "string"
++      }
++    },
++    "conceptCount": {
++      "default": 0,
++      "type": "number"
++    },
++    "color": {
++      "anyOf": [
++        {
++          "type": "string"
++        },
++        {
++          "type": "object",
++          "properties": {
++            "light": {
++              "type": "string"
++            },
++            "dark": {
++              "type": "string"
++            }
++          },
++          "required": [
++            "light",
++            "dark"
++          ]
++        }
++      ]
++    },
++    "tags": {
++      "default": [],
++      "type": "array",
++      "items": {
++        "type": "string"
++      }
++    },
++    "sections": {
++      "type": "array",
++      "items": {}
++    },
++    "sourceRepo": {
++      "type": "string"
++    },
++    "lastUpdated": {
++      "type": "string"
++    },
++    "$schema": {
++      "type": "string"
++    }
++  },
++  "required": [
++    "id",
++    "title",
++    "description"
++  ]
++}
+\ No newline at end of file
+diff --git a/node_modules/@glossarist/concept-browser/.astro/collections/groups.schema.json b/node_modules/@glossarist/concept-browser/.astro/collections/groups.schema.json
+new file mode 100644
+index 0000000..cd88ed7
+--- /dev/null
++++ b/node_modules/@glossarist/concept-browser/.astro/collections/groups.schema.json
+@@ -0,0 +1,65 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "type": "object",
++  "properties": {
++    "id": {
++      "type": "string"
++    },
++    "label": {
++      "type": "string"
++    },
++    "kind": {
++      "default": "default",
++      "type": "string",
++      "enum": [
++        "lineage",
++        "topic",
++        "family",
++        "collection",
++        "default"
++      ]
++    },
++    "description": {
++      "type": "string"
++    },
++    "current": {
++      "type": "string"
++    },
++    "datasets": {
++      "default": [],
++      "type": "array",
++      "items": {
++        "type": "string"
++      }
++    },
++    "color": {
++      "anyOf": [
++        {
++          "type": "string"
++        },
++        {
++          "type": "object",
++          "properties": {
++            "light": {
++              "type": "string"
++            },
++            "dark": {
++              "type": "string"
++            }
++          },
++          "required": [
++            "light",
++            "dark"
++          ]
++        }
++      ]
++    },
++    "$schema": {
++      "type": "string"
++    }
++  },
++  "required": [
++    "id",
++    "label"
++  ]
++}
+\ No newline at end of file
+diff --git a/node_modules/@glossarist/concept-browser/.astro/collections/pages.schema.json b/node_modules/@glossarist/concept-browser/.astro/collections/pages.schema.json
+new file mode 100644
+index 0000000..2cf8296
+--- /dev/null
++++ b/node_modules/@glossarist/concept-browser/.astro/collections/pages.schema.json
+@@ -0,0 +1,24 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "type": "object",
++  "properties": {
++    "title": {
++      "type": "string"
++    },
++    "type": {
++      "type": "string"
++    },
++    "html": {
++      "type": "string"
++    },
++    "route": {
++      "type": "string"
++    },
++    "$schema": {
++      "type": "string"
++    }
++  },
++  "required": [
++    "title"
++  ]
++}
+\ No newline at end of file
+diff --git a/node_modules/@glossarist/concept-browser/.astro/content-assets.mjs b/node_modules/@glossarist/concept-browser/.astro/content-assets.mjs
+new file mode 100644
+index 0000000..2b8b823
+--- /dev/null
++++ b/node_modules/@glossarist/concept-browser/.astro/content-assets.mjs
+@@ -0,0 +1 @@
++export default new Map();
+\ No newline at end of file
+diff --git a/node_modules/@glossarist/concept-browser/.astro/content-modules.mjs b/node_modules/@glossarist/concept-browser/.astro/content-modules.mjs
+new file mode 100644
+index 0000000..2b8b823
+--- /dev/null
++++ b/node_modules/@glossarist/concept-browser/.astro/content-modules.mjs
+@@ -0,0 +1 @@
++export default new Map();
+\ No newline at end of file
+diff --git a/node_modules/@glossarist/concept-browser/.astro/content.d.ts b/node_modules/@glossarist/concept-browser/.astro/content.d.ts
+new file mode 100644
+index 0000000..ee51794
+--- /dev/null
++++ b/node_modules/@glossarist/concept-browser/.astro/content.d.ts
+@@ -0,0 +1,195 @@
++declare module 'astro:content' {
++	export interface RenderResult {
++		Content: import('astro/runtime/server/index.js').AstroComponentFactory;
++		headings: import('astro').MarkdownHeading[];
++		remarkPluginFrontmatter: Record<string, any>;
++	}
++	interface Render {
++		'.md': Promise<RenderResult>;
++	}
++
++	export interface RenderedContent {
++		html: string;
++		metadata?: {
++			imagePaths: Array<string>;
++			[key: string]: unknown;
++		};
++	}
++
++	type Flatten<T> = T extends { [K: string]: infer U } ? U : never;
++
++	export type CollectionKey = keyof DataEntryMap;
++	export type CollectionEntry<C extends CollectionKey> = Flatten<DataEntryMap[C]>;
++
++	type AllValuesOf<T> = T extends any ? T[keyof T] : never;
++
++	export type ReferenceDataEntry<
++		C extends CollectionKey,
++		E extends keyof DataEntryMap[C] = string,
++	> = {
++		collection: C;
++		id: E;
++	};
++
++	export type ReferenceLiveEntry<C extends keyof LiveContentConfig['collections']> = {
++		collection: C;
++		id: string;
++	};
++
++	export function getCollection<C extends keyof DataEntryMap, E extends CollectionEntry<C>>(
++		collection: C,
++		filter?: (entry: CollectionEntry<C>) => entry is E,
++	): Promise<E[]>;
++	export function getCollection<C extends keyof DataEntryMap>(
++		collection: C,
++		filter?: (entry: CollectionEntry<C>) => unknown,
++	): Promise<CollectionEntry<C>[]>;
++
++	export function getLiveCollection<C extends keyof LiveContentConfig['collections']>(
++		collection: C,
++		filter?: LiveLoaderCollectionFilterType<C>,
++	): Promise<
++		import('astro').LiveDataCollectionResult<LiveLoaderDataType<C>, LiveLoaderErrorType<C>>
++	>;
++
++	export function getEntry<
++		C extends keyof DataEntryMap,
++		E extends keyof DataEntryMap[C] | (string & {}),
++	>(
++		entry: ReferenceDataEntry<C, E>,
++	): E extends keyof DataEntryMap[C]
++		? Promise<DataEntryMap[C][E]>
++		: Promise<CollectionEntry<C> | undefined>;
++	export function getEntry<
++		C extends keyof DataEntryMap,
++		E extends keyof DataEntryMap[C] | (string & {}),
++	>(
++		collection: C,
++		id: E,
++	): E extends keyof DataEntryMap[C]
++		? string extends keyof DataEntryMap[C]
++			? Promise<DataEntryMap[C][E]> | undefined
++			: Promise<DataEntryMap[C][E]>
++		: Promise<CollectionEntry<C> | undefined>;
++	export function getLiveEntry<C extends keyof LiveContentConfig['collections']>(
++		collection: C,
++		filter: string | LiveLoaderEntryFilterType<C>,
++	): Promise<import('astro').LiveDataEntryResult<LiveLoaderDataType<C>, LiveLoaderErrorType<C>>>;
++
++	/** Resolve an array of entry references from the same collection */
++	export function getEntries<C extends keyof DataEntryMap>(
++		entries: ReferenceDataEntry<C, keyof DataEntryMap[C]>[],
++	): Promise<CollectionEntry<C>[]>;
++
++	export function render<C extends keyof DataEntryMap>(
++		entry: DataEntryMap[C][string],
++	): Promise<RenderResult>;
++
++	export function render<C extends keyof LiveContentConfig['collections']>(
++		entry: import('astro').LiveDataEntry<LiveLoaderDataType<C>>,
++	): Promise<RenderResult>;
++
++	export function reference<
++		C extends
++			| keyof DataEntryMap
++			// Allow generic `string` to avoid excessive type errors in the config
++			// if `dev` is not running to update as you edit.
++			// Invalid collection names will be caught at build time.
++			| (string & {}),
++	>(
++		collection: C,
++	): import('astro/zod').ZodPipe<
++		import('astro/zod').ZodString,
++		import('astro/zod').ZodTransform<
++			C extends keyof DataEntryMap
++				? {
++						collection: C;
++						id: string;
++					}
++				: never,
++			string
++		>
++	>;
++
++	type ReturnTypeOrOriginal<T> = T extends (...args: any[]) => infer R ? R : T;
++	type InferEntrySchema<C extends keyof DataEntryMap> = import('astro/zod').infer<
++		ReturnTypeOrOriginal<Required<ContentConfig['collections'][C]>['schema']>
++	>;
++	type ExtractLoaderConfig<T> = T extends { loader: infer L } ? L : never;
++	type InferLoaderSchema<
++		C extends keyof DataEntryMap,
++		L = ExtractLoaderConfig<ContentConfig['collections'][C]>,
++	> = L extends { schema: import('astro/zod').ZodSchema }
++		? import('astro/zod').infer<L['schema']>
++		: any;
++
++	type DataEntryMap = {
++		"concepts": Record<string, {
++  id: string;
++  body?: string;
++  collection: "concepts";
++  data: InferEntrySchema<"concepts">;
++  rendered?: RenderedContent;
++  filePath?: string;
++  digest?: string | number;
++}>;
++"datasets": Record<string, {
++  id: string;
++  body?: string;
++  collection: "datasets";
++  data: InferEntrySchema<"datasets">;
++  rendered?: RenderedContent;
++  filePath?: string;
++  digest?: string | number;
++}>;
++"groups": Record<string, {
++  id: string;
++  body?: string;
++  collection: "groups";
++  data: InferEntrySchema<"groups">;
++  rendered?: RenderedContent;
++  filePath?: string;
++  digest?: string | number;
++}>;
++"pages": Record<string, {
++  id: string;
++  body?: string;
++  collection: "pages";
++  data: InferEntrySchema<"pages">;
++  rendered?: RenderedContent;
++  filePath?: string;
++  digest?: string | number;
++}>;
++
++	};
++
++	type ExtractLoaderTypes<T> = T extends import('astro/loaders').LiveLoader<
++		infer TData,
++		infer TEntryFilter,
++		infer TCollectionFilter,
++		infer TError
++	>
++		? { data: TData; entryFilter: TEntryFilter; collectionFilter: TCollectionFilter; error: TError }
++		: { data: never; entryFilter: never; collectionFilter: never; error: never };
++	type ExtractEntryFilterType<T> = ExtractLoaderTypes<T>['entryFilter'];
++	type ExtractCollectionFilterType<T> = ExtractLoaderTypes<T>['collectionFilter'];
++	type ExtractErrorType<T> = ExtractLoaderTypes<T>['error'];
++	type ExtractDataType<T> = ExtractLoaderTypes<T>['data'];
++
++	type LiveLoaderDataType<C extends keyof LiveContentConfig['collections']> =
++		LiveContentConfig['collections'][C]['schema'] extends undefined
++			? ExtractDataType<LiveContentConfig['collections'][C]['loader']>
++			: import('astro/zod').infer<
++					Exclude<LiveContentConfig['collections'][C]['schema'], undefined>
++				>;
++	type LiveLoaderEntryFilterType<C extends keyof LiveContentConfig['collections']> =
++		ExtractEntryFilterType<LiveContentConfig['collections'][C]['loader']>;
++	type LiveLoaderCollectionFilterType<C extends keyof LiveContentConfig['collections']> =
++		ExtractCollectionFilterType<LiveContentConfig['collections'][C]['loader']>;
++	type LiveLoaderErrorType<C extends keyof LiveContentConfig['collections']> = ExtractErrorType<
++		LiveContentConfig['collections'][C]['loader']
++	>;
++
++	export type ContentConfig = typeof import("../src/content.config.js");
++	export type LiveContentConfig = never;
++}
+diff --git a/node_modules/@glossarist/concept-browser/.astro/types.d.ts b/node_modules/@glossarist/concept-browser/.astro/types.d.ts
+new file mode 100644
+index 0000000..03d7cc4
+--- /dev/null
++++ b/node_modules/@glossarist/concept-browser/.astro/types.d.ts
+@@ -0,0 +1,2 @@
++/// <reference types="astro/client" />
++/// <reference path="content.d.ts" />
+\ No newline at end of file
+diff --git a/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.js b/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.js
+index b159784..9831219 100644
+--- a/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.js
++++ b/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.js
+@@ -42,7 +42,7 @@ for (const reg of registry) {
+     status: manifest.status || summary.status || "valid",
+     ref: manifest.ref || reg.ref || void 0,
+     refAliases: manifest.refAliases || reg.refAliases || void 0,
+-    owner: summary.owner || manifest.owner || "",
++    owner: (() => { const v = summary.owner || manifest.owner || ""; return typeof v === 'string' ? v : (v?.entity?.name || v?.name || ""); })(),
+     languages: manifest.languages || summary.languages || ["eng"],
+     conceptCount: manifest.conceptCount || summary.conceptCount || 0,
+     color: summary.color || manifest.color || void 0,
+diff --git a/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.ts b/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.ts
+index 5cf0b9c..2ce6919 100644
+--- a/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.ts
++++ b/node_modules/@glossarist/concept-browser/scripts/bridge-to-astro.ts
+@@ -55,7 +55,7 @@ for (const reg of registry) {
+     status: manifest.status || summary.status || 'valid',
+     ref: manifest.ref || reg.ref || undefined,
+     refAliases: manifest.refAliases || reg.refAliases || undefined,
+-    owner: summary.owner || manifest.owner || '',
++    owner: (() => { const v = summary.owner || manifest.owner || ''; return typeof v === 'string' ? v : (v?.entity?.name || v?.name || ''); })(),
+     languages: manifest.languages || summary.languages || ['eng'],
+     conceptCount: manifest.conceptCount || summary.conceptCount || 0,
+     color: summary.color || manifest.color || undefined,
+diff --git a/node_modules/@glossarist/concept-browser/src/layouts/Default.astro b/node_modules/@glossarist/concept-browser/src/layouts/Default.astro
+index 700a9a3..f36f1d1 100644
+--- a/node_modules/@glossarist/concept-browser/src/layouts/Default.astro
++++ b/node_modules/@glossarist/concept-browser/src/layouts/Default.astro
+@@ -23,6 +23,9 @@ interface Props {
+ 
+ const { title, description = '', conceptTerm, conceptDefinition, newsPost } = Astro.props;
+ const siteConfig = await getSiteConfig();
++const stripHtml = (s: string) => s.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
++const plainDescription = description ? stripHtml(description) : '';
++const plainConceptDefinition = conceptDefinition ? stripHtml(conceptDefinition) : '';
+ 
+ // Derive Google Fonts URL from siteConfig branding (build-time SSG).
+ // Includes every slot the consumer declared (title / heading / body / mono,
+@@ -135,7 +138,7 @@ const faviconLinks = buildFaviconLinks({
+     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+     <meta name="apple-mobile-web-app-title" content={siteConfig.title} />
+     <meta name="viewport" content="width=device-width,initial-scale=1" />
+-    <meta name="description" content={description} />
++    <meta name="description" content={plainDescription} />
+     <title>{title}</title>
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+@@ -145,15 +148,70 @@ const faviconLinks = buildFaviconLinks({
+     {brandColorsCss && <Fragment set:html={`<style id="brand-color-rules">${brandColorsCss}</style>`} />}
+     <script is:inline>
+       (function() {
+-        const c = document.cookie.split(';').map(s => s.trim()).find(s => s.startsWith('theme='));
+-        const t = c ? c.split('=')[1] : null;
+-        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
++        var t = null;
++        try { t = localStorage.getItem('theme'); } catch (e) {}
++        if (t === 'dark' || ((!t || t === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+           document.documentElement.classList.add('dark');
++        }
+       })();
+     </script>
++    <style>
++      body:has(astro-island:not(:empty)) [data-static-chrome] {
++        display: none;
++      }
++    </style>
+   </head>
+-  <body class="bg-surface dark:bg-ink-900">
+-    <div id="app">
++  <body class="bg-surface dark:bg-ink-900 min-h-screen flex flex-col">
++    <header data-static-chrome class="border-b border-ink-100/60 dark:border-ink-700/40 bg-surface dark:bg-ink-900">
++      <div class="max-w-[1600px] mx-auto px-4 h-14 flex items-center justify-between gap-4">
++        <div class="flex items-center gap-3">
++          <button
++            id="nav-toggle"
++            type="button"
++            class="lg:hidden p-1.5 rounded hover:bg-ink-100/50 dark:hover:bg-ink-800/40 text-ink-600 dark:text-ink-300"
++            aria-label="Toggle navigation menu"
++            aria-expanded="false"
++            aria-controls="mobile-nav-menu"
++          >
++            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
++              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
++            </svg>
++          </button>
++          <a href="/" class="text-lg font-bold text-ink-800 dark:text-ink-100">
++            {siteConfig?.title || title}
++          </a>
++        </div>
++        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6 text-sm text-ink-600 dark:text-ink-300">
++          <a href="/about/" class="hover:text-ink-900 dark:hover:text-ink-100">About</a>
++          <a href="/news/" class="hover:text-ink-900 dark:hover:text-ink-100">News</a>
++          <a href="/search/" class="hover:text-ink-900 dark:hover:text-ink-100">Search</a>
++          <a href="https://github.com/geolexica" target="_blank" rel="noopener noreferrer" class="hover:text-ink-900 dark:hover:text-ink-100">GitHub</a>
++        </nav>
++        <div class="flex items-center gap-2">
++          <button
++            id="theme-toggle"
++            type="button"
++            class="p-1.5 rounded hover:bg-ink-100/50 dark:hover:bg-ink-800/40 text-ink-500 dark:text-ink-400"
++            aria-label="Toggle dark mode"
++          >
++            <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
++              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
++            </svg>
++            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
++              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
++            </svg>
++          </button>
++        </div>
++      </div>
++      <nav id="mobile-nav-menu" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-ink-100/60 dark:border-ink-700/40 px-4 py-3 flex flex-col gap-2 text-sm text-ink-600 dark:text-ink-300">
++        <a href="/about/" class="py-1 hover:text-ink-900 dark:hover:text-ink-100">About</a>
++        <a href="/news/" class="py-1 hover:text-ink-900 dark:hover:text-ink-100">News</a>
++        <a href="/search/" class="py-1 hover:text-ink-900 dark:hover:text-ink-100">Search</a>
++        <a href="https://github.com/geolexica" target="_blank" rel="noopener noreferrer" class="py-1 hover:text-ink-900 dark:hover:text-ink-100">GitHub</a>
++      </nav>
++    </header>
++
++    <div id="app" class="flex-1">
+       <AppIsland client:only="vue" />
+     </div>
+ 
+@@ -161,7 +219,7 @@ const faviconLinks = buildFaviconLinks({
+       <noscript>
+         <div style="padding: 2rem; max-width: 800px; margin: 0 auto;">
+           <h1>{conceptTerm}</h1>
+-          {conceptDefinition && <p>{conceptDefinition}</p>}
++          {plainConceptDefinition && <p>{plainConceptDefinition}</p>}
+         </div>
+       </noscript>
+     )}
+@@ -179,5 +237,42 @@ const faviconLinks = buildFaviconLinks({
+         </article>
+       </noscript>
+     )}
++
++    <footer data-static-chrome class="border-t border-ink-100/60 dark:border-ink-700/40 py-6 mt-auto text-xs text-ink-500 dark:text-ink-400">
++      <div class="max-w-[1600px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
++        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
++          <span>An open source project of <a href="https://www.ribose.com" target="_blank" rel="noopener noreferrer" class="underline hover:text-ink-700 dark:hover:text-ink-200">Ribose</a></span>
++          <span aria-hidden="true">&middot;</span>
++          <span>&copy; 2026 Ribose</span>
++        </div>
++        <div class="flex flex-wrap items-center gap-4">
++          <a href="https://github.com/geolexica" target="_blank" rel="noopener noreferrer" class="hover:text-ink-700 dark:hover:text-ink-200">GitHub</a>
++          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="hover:text-ink-700 dark:hover:text-ink-200">CC BY 4.0</a>
++          <a href="/privacy/" class="hover:text-ink-700 dark:hover:text-ink-200">Privacy</a>
++          <a href="/terms/" class="hover:text-ink-700 dark:hover:text-ink-200">Terms</a>
++        </div>
++      </div>
++    </footer>
++
++    <script is:inline>
++      (function() {
++        var themeBtn = document.getElementById('theme-toggle');
++        if (themeBtn) {
++          themeBtn.addEventListener('click', function() {
++            var isDark = document.documentElement.classList.toggle('dark');
++            try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
++          });
++        }
++        var navBtn = document.getElementById('nav-toggle');
++        var navMenu = document.getElementById('mobile-nav-menu');
++        if (navBtn && navMenu) {
++          navBtn.addEventListener('click', function() {
++            var expanded = navBtn.getAttribute('aria-expanded') === 'true';
++            navBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
++            navMenu.classList.toggle('hidden', expanded);
++          });
++        }
++      })();
++    </script>
+   </body>
+ </html>
+diff --git a/node_modules/@glossarist/concept-browser/src/pages/[...path].astro b/node_modules/@glossarist/concept-browser/src/pages/[...path].astro
+index 1677e13..ecb2b04 100644
+--- a/node_modules/@glossarist/concept-browser/src/pages/[...path].astro
++++ b/node_modules/@glossarist/concept-browser/src/pages/[...path].astro
+@@ -1,6 +1,7 @@
+ ---
+ import AppLayout from '../layouts/Default.astro';
+ import { getCollection } from 'astro:content';
++import { getSiteConfig } from '../lib/site-config';
+ 
+ export const prerender = true;
+ 
+@@ -36,7 +37,8 @@ export async function getStaticPaths() {
+ }
+ 
+ const datasets = await getCollection('datasets');
+-const title = datasets.length > 0 ? datasets[0].data.title : 'Concept Browser';
++const siteConfig = await getSiteConfig();
++const title = siteConfig?.title || (datasets.length > 0 ? datasets[0].data.title : 'Concept Browser');
+ ---
+ 
+ <AppLayout title={title} />
+diff --git a/node_modules/@glossarist/concept-browser/src/pages/index.astro b/node_modules/@glossarist/concept-browser/src/pages/index.astro
+index 6d24c54..cb4fb0d 100644
+--- a/node_modules/@glossarist/concept-browser/src/pages/index.astro
++++ b/node_modules/@glossarist/concept-browser/src/pages/index.astro
+@@ -1,10 +1,12 @@
+ ---
+ import AppLayout from '../layouts/Default.astro';
+ import { getCollection } from 'astro:content';
++import { getSiteConfig } from '../lib/site-config';
+ 
+ const datasets = await getCollection('datasets');
+ const totalConcepts = datasets.reduce((sum, d) => sum + (d.data.conceptCount || 0), 0);
+-const title = datasets.length > 0 ? datasets[0].data.title : 'Concept Browser';
++const siteConfig = await getSiteConfig();
++const title = siteConfig?.title || (datasets.length > 0 ? datasets[0].data.title : 'Concept Browser');
+ ---
+ 
+ <AppLayout title={title} description={`${totalConcepts} concepts across ${datasets.length} datasets`} />
