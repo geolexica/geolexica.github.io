@@ -6,6 +6,7 @@
   "scripts": {
     "build": "concept-browser build && node scripts/emit-newsml.mjs",
     "test": "node tests/acceptance/run.mjs",
+    "check:conformance": "node scripts/site-conformance-check.mjs --site-dir dist --origin https://www.geolexica.org",
     "postinstall": "patch-package"
   },
   "devDependencies": {

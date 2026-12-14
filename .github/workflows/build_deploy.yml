@@ -47,6 +47,14 @@ jobs:
         env:
           SKIP_BUILD: "1"
 
+      # Non-blocking while upstream @glossarist/concept-browser renders the
+      # shell client-side (no static <footer>/controls in dist/index.html) and
+      # emits raw HTML href=&quot;#id...&quot; in concept <meta name="description">.
+      # Remove continue-on-error once upstream is updated.
+      - name: Site conformance check
+        run: npm run check:conformance
+        continue-on-error: true
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
