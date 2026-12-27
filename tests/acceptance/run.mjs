@@ -487,7 +487,7 @@ function runNewsmlChecks() {
   const canonicals = [...feedXml.matchAll(/<link\s+rel="irel:canonical"\s+href="([^"]+)"/g)].map(
     (m) => m[1]
   )
-  const expectedCanonicals = posts.map((p) => `${SITE_ORIGIN}/news/${p.id}`)
+  const expectedCanonicals = posts.map((p) => `${SITE_ORIGIN}/news/${p.id}/`)
   const missingPages = posts
     .map((p) => path.join('dist', 'news', p.id, 'index.html'))
     .filter((rel) => !fs.existsSync(path.join(ROOT_DIR, rel)))
